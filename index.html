@@ -1,0 +1,184 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ديوان شعراء العصر الحديث</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  background: #f5f1e8;
+  color: #29364a;
+  line-height: 2;
+}
+
+header {
+  background: linear-gradient(135deg,#17263d,#40536c);
+  color: white;
+  text-align: center;
+  padding: 55px 15px;
+  border-bottom: 5px solid #c5a66a;
+}
+
+header h1 {
+  font-size: 32px;
+  margin: 0;
+}
+
+header p { color: #e5d8bd; }
+
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 15px;
+}
+
+.intro { text-align: center; margin-bottom: 35px; }
+
+.intro h2 { color: #9b7940; }
+
+.poets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+}
+
+.poet {
+  background: white;
+  border: 1px solid #e2d8c5;
+  border-radius: 15px;
+  padding: 22px;
+  text-align: center;
+  cursor: pointer;
+  transition: .25s;
+  box-shadow: 0 4px 14px #26364a12;
+}
+
+.poet:hover {
+  transform: translateY(-5px);
+  border-color: #b9995d;
+  background: #fffcf5;
+}
+
+.poet h3 { margin: 5px; color: #243954; }
+.poet span { color: #a1844e; font-size: 14px; }
+
+.number {
+  display: inline-block;
+  background: #f3ead8;
+  color: #987844;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  line-height: 35px;
+  margin-bottom: 8px;
+}
+
+.details {
+  display: none;
+  background: white;
+  border-radius: 16px;
+  padding: 28px;
+  margin-top: 25px;
+  border-top: 5px solid #b9995d;
+  box-shadow: 0 5px 20px #26364a15;
+}
+
+.details h2 {
+  color: #9b7940;
+  font-size: 28px;
+}
+
+.details h3 {
+  color: #40536c;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+  margin-top: 25px;
+}
+
+.details p { white-space: pre-line; }
+
+.back {
+  background: #243954;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 20px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.back:hover { background: #9b7940; }
+
+.quote {
+  background: #f7f1e5;
+  border-right: 4px solid #b9995d;
+  padding: 15px;
+  margin: 15px 0;
+  color: #69532e;
+}
+
+footer {
+  text-align: center;
+  background: #17263d;
+  color: #eee;
+  padding: 25px;
+  margin-top: 45px;
+}
+
+@media(max-width:600px) {
+  header h1 { font-size: 25px; }
+  .details { padding: 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ديوان شعراء العصر الحديث</h1>
+  <p>رحلة بين حياة الشعراء وأجمل إبداعاتهم</p>
+</header>
+
+<main class="container">
+
+  <div class="intro" id="intro">
+    <h2>أعلام الشعر العربي الحديث</h2>
+    <p>
+      اضغطي على اسم الشاعر لاكتشاف سيرته وحياته وتعليمه
+      وأعماله وأسلوبه الأدبي وإسهاماته في الشعر العربي.
+    </p>
+  </div>
+
+  <div class="poets" id="poets"></div>
+
+  <section class="details" id="details">
+    <button class="back" onclick="goBack()">← العودة إلى الشعراء</button>
+    <div id="content"></div>
+  </section>
+
+</main>
+
+<footer>
+  <p>إعداد الطالبة: فاطمة أحمد عبدالسلام</p>
+  <p>ديوان يحفظ ذاكرة الشعر العربي الحديث</p>
+</footer>
+
+<script>
+
+const poets = [
+
+{
+name:"أحمد شوقي",
+years:"1868 – 1932",
+title:"أمير الشعراء",
+birth:"وُلد أحمد شوقي في القاهرة بمصر سنة 1868م، ونشأ في بيئة ثقافية متنوعة.",
+life:"نشأ في مصر وظهرت موهبته الشعرية مبكراً. سافر إلى فرنسا للدراسة، وتأثر بالثقافة الأوروبية مع تمسكه بالتراث العربي. نُفي إلى إسبانيا خلال فترة الاحتلال البريطاني، ثم عاد إلى مصر.",
+education:"درس في المدارس المصرية، ثم التحق بمدرسة الحقوق، وأُرسل إلى فرنسا لاستكمال دراسته.",
+style:"تميز شعره بقوة اللغة وجمال التصوير والموسيقى الشعرية، وج
