@@ -1,184 +1,75 @@
-HTML
+
 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ديوان شعراء العصر الحديث</title>
-
+<title>ديوان عرب - فاطمة أحمد عبدالسلام</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Tahoma, Arial, sans-serif;
-  background: #f5f1e8;
-  color: #29364a;
-  line-height: 2;
-}
-
-header {
-  background: linear-gradient(135deg,#17263d,#40536c);
-  color: white;
-  text-align: center;
-  padding: 55px 15px;
-  border-bottom: 5px solid #c5a66a;
-}
-
-header h1 {
-  font-size: 32px;
-  margin: 0;
-}
-
-header p { color: #e5d8bd; }
-
-.container {
-  max-width: 1100px;
-  margin: 30px auto;
-  padding: 15px;
-}
-
-.intro { text-align: center; margin-bottom: 35px; }
-
-.intro h2 { color: #9b7940; }
-
-.poets {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 18px;
-}
-
-.poet {
-  background: white;
-  border: 1px solid #e2d8c5;
-  border-radius: 15px;
-  padding: 22px;
-  text-align: center;
-  cursor: pointer;
-  transition: .25s;
-  box-shadow: 0 4px 14px #26364a12;
-}
-
-.poet:hover {
-  transform: translateY(-5px);
-  border-color: #b9995d;
-  background: #fffcf5;
-}
-
-.poet h3 { margin: 5px; color: #243954; }
-.poet span { color: #a1844e; font-size: 14px; }
-
-.number {
-  display: inline-block;
-  background: #f3ead8;
-  color: #987844;
-  border-radius: 50%;
-  width: 35px;
-  height: 35px;
-  line-height: 35px;
-  margin-bottom: 8px;
-}
-
-.details {
-  display: none;
-  background: white;
-  border-radius: 16px;
-  padding: 28px;
-  margin-top: 25px;
-  border-top: 5px solid #b9995d;
-  box-shadow: 0 5px 20px #26364a15;
-}
-
-.details h2 {
-  color: #9b7940;
-  font-size: 28px;
-}
-
-.details h3 {
-  color: #40536c;
-  border-bottom: 1px solid #eee;
-  padding-bottom: 5px;
-  margin-top: 25px;
-}
-
-.details p { white-space: pre-line; }
-
-.back {
-  background: #243954;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  padding: 10px 20px;
-  cursor: pointer;
-  font-size: 15px;
-}
-
-.back:hover { background: #9b7940; }
-
-.quote {
-  background: #f7f1e5;
-  border-right: 4px solid #b9995d;
-  padding: 15px;
-  margin: 15px 0;
-  color: #69532e;
-}
-
-footer {
-  text-align: center;
-  background: #17263d;
-  color: #eee;
-  padding: 25px;
-  margin-top: 45px;
-}
-
-@media(max-width:600px) {
-  header h1 { font-size: 25px; }
-  .details { padding: 17px; }
-}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Cairo',sans-serif;background:#0f1e1a;color:#fff}
+header{text-align:center;padding:40px 20px;background:#1a3a2f;border-bottom:3px solid #c9a24b}
+header h1{font-family:'Amiri',serif;font-size:52px;color:#f5d67b}header p{color:#d8cfae;margin-top:8px}
+.badge{display:inline-block;background:#c9a24b;color:#0f1e1a;padding:7px 20px;border-radius:30px;font-weight:900;margin-top:12px}
+.owner{margin-top:12px;color:#ffe9a8}.owner b{color:#fff}
+.hero{text-align:center;padding:18px;font-family:'Amiri',serif;font-size:22px;color:#f5d67b}
+.search{max-width:600px;margin:0 auto;padding:0 20px;display:flex;gap:10px}
+.search input{flex:1;padding:13px;border-radius:30px;border:none;outline:none;font-family:'Cairo';text-align:center}
+.search select{padding:13px;border-radius:30px;border:none;font-family:'Cairo';font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;padding:20px;max-width:1100px;margin:auto}
+.card{background:#162e27;border:1px solid #2e4d40;border-radius:18px;overflow:hidden;cursor:pointer}
+.card img{width:100%;height:200px;object-fit:cover}.card-body{padding:14px;text-align:center}
+.card-body h3{font-family:'Amiri',serif;font-size:26px;color:#f5d67b}.card-body p{color:#cbbfa0;font-size:13px}
+.card-body span{display:inline-block;background:#c9a24b;color:#0f1e1a;padding:5px 13px;border-radius:20px;font-size:13px;font-weight:700;margin-top:6px}
+footer{text-align:center;padding:25px;color:#a99f83;border-top:1px solid #2e4d40}footer b{color:#f5d67b}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:99;overflow-y:auto;padding:15px}
+.modal-box{max-width:750px;margin:20px auto;background:#fff;color:#222;border-radius:20px;overflow:hidden}
+.modal-box img{width:100%;height:280px;object-fit:cover}.modal-content{padding:22px}
+.modal-content h2{font-family:'Amiri',serif;font-size:32px;color:#8a6a1a}
+.modal-content h4{margin:16px 0 8px;color:#1a3a2f;border-right:4px solid #c9a24b;padding-right:10px}
+.modal-content p{line-height:1.9}.poem{background:#fff8e1;border-radius:12px;padding:12px;margin:10px 0;font-family:'Amiri',serif;font-size:19px;text-align:center;line-height:2}
+.close{float:left;background:#c0392b;color:#fff;border:none;padding:8px 14px;border-radius:10px;cursor:pointer}
+.tag{display:inline-block;background:#e8dfc5;padding:5px 12px;border-radius:20px;margin:3px;font-size:13px}
 </style>
 </head>
-
 <body>
-
-<header>
-  <h1>ديوان شعراء العصر الحديث</h1>
-  <p>رحلة بين حياة الشعراء وأجمل إبداعاتهم</p>
-</header>
-
-<main class="container">
-
-  <div class="intro" id="intro">
-    <h2>أعلام الشعر العربي الحديث</h2>
-    <p>
-      اضغطي على اسم الشاعر لاكتشاف سيرته وحياته وتعليمه
-      وأعماله وأسلوبه الأدبي وإسهاماته في الشعر العربي.
-    </p>
-  </div>
-
-  <div class="poets" id="poets"></div>
-
-  <section class="details" id="details">
-    <button class="back" onclick="goBack()">← العودة إلى الشعراء</button>
-    <div id="content"></div>
-  </section>
-
-</main>
-
-<footer>
-  <p>إعداد الطالبة: فاطمة أحمد عبدالسلام</p>
-  <p>ديوان يحفظ ذاكرة الشعر العربي الحديث</p>
-</footer>
-
+<header><h1>ديوان عرب</h1><p>موسوعة شعراء العصر الحديث</p><div class="badge">✦ 20 شاعراً .. اضغط على أي شاعر ✦</div><div class="owner">إعداد وتقديم | <b>فاطمة أحمد عبدالسلام</b> ✨</div></header>
+<div class="hero">“ الشعر ديوان العرب ”</div>
+<div class="search"><input id="search" oninput="doFilter()" placeholder="🔍 ابحث باسم الشاعر"><select id="country" onchange="doFilter()"><option value="">كل الدول</option><option>ليبيا</option><option>مصر</option><option>فلسطين</option><option>العراق</option><option>سوريا</option><option>لبنان</option><option>تونس</option><option>السودان</option></select></div>
+<div class="grid" id="grid"></div>
+<footer>جميع الحقوق محفوظة © 2026 | <b>ديوان عرب - فاطمة أحمد عبدالسلام</b></footer>
+<div class="modal" id="modal"><div class="modal-box"><div style="padding:12px"><button class="close" onclick="closeModal()">✕ إغلاق</button></div><img id="mImg"><div class="modal-content"><h2 id="mName"></h2><div id="mTags"></div><h4>📖 حياته</h4><p id="mLife"></p><h4>✍️ أسلوبه</h4><p id="mStyle"></p><h4>🏆 أشهر قصائده</h4><div id="mPoems"></div><h4>💬 قول خالد</h4><div class="poem" id="mQuote"></div></div></div></div>
 <script>
+const poets=[
+{name:"أحمد شوقي",country:"مصر",flag:"🇪🇬",years:"1868 - 1932",img:"https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=800",tags:["أمير الشعراء"],life:"وُلد في القاهرة، درس الحقوق في فرنسا، نُفي إلى إسبانيا. أمير الشعراء، أول من كتب المسرحية الشعرية.",style:"جمع بين الأصالة والتجديد، لغته راقية. مسرحياته: مجنون ليلى، كليوباترا.",poems:[["نهج البردة","ريمٌ على القاعِ بين البانِ والعَلَمِ .. أَحَلَّ سَفكَ دَمي في الأَشهُرِ الحُرُمِ"],["قم للمعلم","قم للمعلم وفّه التبجيلا .. كاد المعلم أن يكون رسولا"]],quote:"وطني لو شُغِلتُ بالخلد عنه .. نازعتني إليه في الخلد نفسي"},
+{name:"حافظ إبراهيم",country:"مصر",flag:"🇪🇬",years:"1872 - 1932",img:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800",tags:["شاعر النيل"],life:"وُلد في أسيوط، عاش يتيماً وفقيراً، صار شاعر الشعب.",style:"شعره سهل قريب من الناس، مليء بالوطنية.",poems:[["اللغة العربية","أنا البحر في أحشائه الدر كامن .. فهل ساءلوا الغواص عن صدفاتي"],["مصر تتحدث","وقف الخلق ينظرون جميعاً .. كيف أبني قواعد المجد وحدي"]],quote:"أنا البحر في أحشائه الدر كامن"},
+{name:"أمل دنقل",country:"مصر",flag:"🇪🇬",years:"1940 - 1983",img:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=800",tags:["شاعر الرفض"],life:"وُلد في قنا بصعيد مصر. عُرف بقصيدة لا تصالح، ومات بالسرطان وهو شاب.",style:"شعره ثوري رافض، يستخدم التراث والأسطورة.",poems:[["لا تصالح","لا تصالح .. ولو منحوك الذهب"],["البكاء بين يدي زرقاء اليمامة","أيتها العرافة المقدسة .. جئت إليك مثخناً بالطعنات"]],quote:"لا تصالح .. ولو منحوك الذهب"},
+{name:"صلاح عبد الصبور",country:"مصر",flag:"🇪🇬",years:"1931 - 1981",img:"https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800",tags:["شاعر الحزن"],life:"وُلد في الزقازيق، من رواد الشعر الحر في مصر. كتب مأساة الحلاج.",style:"شعره تأملي حزين، يمزج الفلسفة والتصوف.",poems:[["مأساة الحلاج","ماذا أقول؟ .. الكلمات تموت .. حين تقال"]],quote:"الحزن يمنحنا .. ما لا يمنحه الفرح"},
+{name:"جبران خليل جبران",country:"لبنان",flag:"🇱🇧",years:"1883 - 1931",img:"https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800",tags:["شاعر المهجر"],life:"وُلد في بشري، هاجر إلى أمريكا. كتابه النبي تُرجم لأكثر من 100 لغة.",style:"شعره نثري فلسفي عن الحب والحرية والروح.",poems:[["النبي","أبناؤكم ليسوا لكم .. أبناؤكم أبناء الحياة"],["أعطني الناي","أعطني الناي وغنِّ .. فالغنا سر الوجود"]],quote:"إذا أحببت فلا تقل الله في قلبي .. بل قل أنا في قلب الله"},
+{name:"إيليا أبو ماضي",country:"لبنان",flag:"🇱🇧",years:"1890 - 1957",img:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=800",tags:["شاعر التفاؤل"],life:"وُلد في لبنان، هاجر إلى أمريكا، حرر مجلة السمير.",style:"لغته بسيطة، فلسفته التفاؤل وحب الحياة.",poems:[["ابتسم","قال السماء كئيبة وتجهما .. قلت ابتسم يكفي التجهم في السما"],["الطلاسم","جئت لا أعلم من أين ولكني أتيت"]],quote:"كن بلسماً إن صار دهرك أرقما"},
+{name:"خليل مطران",country:"لبنان",flag:"🇱🇧",years:"1872 - 1949",img:"https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800",tags:["شاعر القطرين"],life:"وُلد في بعلبك، عاش في مصر، لُقب بشاعر القطرين.",style:"جعل القصيدة وحدة متكاملة، واهتم بالتصوير والوجدان.",poems:[["المساء","داءٌ ألمَّ فَخِلْتُ فيهِ شِفائي .. من صَبوَتي فتضاعَفَتْ بُرَحائي"]],quote:"داء ألم فخلت فيه شفائي"},
+{name:"محمود درويش",country:"فلسطين",flag:"🇵🇸",years:"1941 - 2008",img:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=800",tags:["شاعر فلسطين"],life:"وُلد في البروة، هُجّر في النكبة طفلاً. عاش في بيروت وتونس وباريس ورام الله. صوت فلسطين.",style:"يمزج الوطن والحب والمنفى، من المباشر إلى الفلسفي العميق.",poems:[["عاشق من فلسطين","عيونك شوكة في القلب .. توجعني وأعبدها"],["سجل أنا عربي","سجّل .. أنا عربي .. ورقمُ بطاقتي خمسونَ ألف"]],quote:"لنا على هذه الأرض ما يستحق الحياة"},
+{name:"فدوى طوقان",country:"فلسطين",flag:"🇵🇸",years:"1917 - 2003",img:"https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800",tags:["شاعرة فلسطين"],life:"وُلدت في نابلس، منعتها عائلتها من التعليم فعلمت نفسها.",style:"شعرها صادق يجمع الحب والوطن.",poems:[["وجدتها","وجدتها .. يا فرحتي .. كانت بعيدة وغائبة"]],quote:"سأظل أحب فلسطين"},
+{name:"تميم البرغوثي",country:"فلسطين",flag:"🇵🇸",years:"1977 - الآن",img:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=800",tags:["شاعر الشباب"],life:"وُلد في القاهرة، ابن مريد البرغوثي ورضوى عاشور. من أشهر شعراء الشباب.",style:"يجمع الفصحى والعامية، قريب من الشباب، وطني ورومانسي.",poems:[["في القدس","في القدس .. أبكي والدموع على فمي"],["مقام عراق","يا عراق .. يا بلد الأحزان"]],quote:"في القدس من في القدس إلا أنت"},
+{name:"نزار قباني",country:"سوريا",flag:"🇸🇾",years:"1923 - 1998",img:"https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800",tags:["شاعر الحب"],life:"وُلد في دمشق، عمل دبلوماسياً، أحب دمشق وبيروت والمرأة. توفي في لندن ودُفن في دمشق.",style:"جعل الشعر سهلاً قريباً من الناس. غنى قصائده أم كلثوم وكاظم.",poems:[["قارئة الفنجان","جلست والخوف بعينيها .. تتأمل فنجاني المقلوب"],["دمشق","هنا جذوري .. هنا قلبي .. هنا لغتي"]],quote:"الحب في الأرض بعضٌ من تخيلنا"},
+{name:"أدونيس",country:"سوريا",flag:"🇸🇾",years:"1930 - الآن",img:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800",tags:["شاعر الحداثة"],life:"اسمه علي أحمد سعيد. وُلد في سوريا، عاش في لبنان وفرنسا. من أهم شعراء الحداثة.",style:"شعره حداثي يكسر كل القواعد، يبحث عن الجديد.",poems:[["أغاني مهيار الدمشقي","أنا أرض .. لا سماء لها"]],quote:"الشعر هو أن تقول ما لم يُقل"},
+{name:"نازك الملائكة",country:"العراق",flag:"🇮🇶",years:"1923 - 2007",img:"https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800",tags:["رائدة الشعر الحر"],life:"وُلدت في بغداد، أول من كتب الشعر الحر مع السياب.",style:"رائدة الشعر الحر، شعرها حزين وعميق.",poems:[["الكوليرا","سكن الليل .. أصغ إلى وقع الخطى في خفر"],["عاشقة الليل","يا ظلام الليل يا طاوي أحزان القلوب"]],quote:"أنا عاشقة الليل"},
+{name:"بدر شاكر السياب",country:"العراق",flag:"🇮🇶",years:"1926 - 1964",img:"https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800",tags:["شاعر الشعر الحر"],life:"وُلد في جيكور بالبصرة، عاش فقيراً ومات مريضاً في الكويت. مؤسس الشعر الحر.",style:"يستخدم الأساطير والرموز، يجمع الحزن والحنين.",poems:[["أنشودة المطر","عيناك غابتا نخيل ساعة السحر"],["غريب على الخليج","الريح تلهث بالهجيرة"]],quote:"عيناك غابتا نخيل ساعة السحر"},
+{name:"عبد الوهاب البياتي",country:"العراق",flag:"🇮🇶",years:"1926 - 1999",img:"https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800",tags:["شاعر الثورة"],life:"وُلد في بغداد، نُفي كثيراً بسبب آرائه. عاش في بيروت والقاهرة ومدريد.",style:"شعره ثوري، يستخدم الرموز التاريخية.",poems:[["سفر الفقر والثورة","يا فقير .. يا من لا تملك إلا الحلم"]],quote:"الشعر هو الثورة"},
+{name:"أحمد مطر",country:"العراق",flag:"🇮🇶",years:"1954 - الآن",img:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800",tags:["شاعر اللافتات"],life:"وُلد في البصرة، هاجر إلى الكويت ثم لندن. صوت الفقراء.",style:"شعره ساخر لاذع، قصير وقوي، ينتقد الظلم.",poems:[["لافتات","أنا لا أكتب الأشعار .. فالأشعار تكتبني"],["عباس","عباس وراء المتراس .. يقظ منتبه حساس"]],quote:"أنا لا أكتب الأشعار .. فالأشعار تكتبني"},
+{name:"أبو القاسم الشابي",country:"تونس",flag:"🇹🇳",years:"1909 - 1934",img:"https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=800",tags:["شاعر الإرادة"],life:"وُلد في توزر، درس في الزيتونة. مريض بالقلب، صوت الحرية. مات وعمره 25 سنة.",style:"شعره ثوري رومانسي يدعو للحياة والحرية.",poems:[["إرادة الحياة","إذا الشعبُ يوماً أرادَ الحياةَ .. فلا بُدَّ أن يستجيبَ القَدَر"]],quote:"إذا الشعب يوماً أراد الحياة .. فلا بد أن يستجيب القدر"},
+{name:"أحمد رفيق المهدوي",country:"ليبيا",flag:"🇱🇾",years:"1898 - 1961",img:"https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=800",tags:["شاعر الوطن الليبي"],life:"وُلد في فساطو بجبل نفوسة. شاعر ليبيا الوطني الأول، ناضل ضد الاستعمار الإيطالي، ونُفي إلى تركيا.",style:"شعره وطني حماسي، يدعو للحرية والاستقلال.",poems:[["إلى طرابلس","يا طرابلس .. يا عروس البحر"],["ليبيا","ليبيا .. يا أرض الأبطال"]],quote:"ليبيا .. يا أرض الأبطال"},
+{name:"علي صدقي عبد القادر",country:"ليبيا",flag:"🇱🇾",years:"1924 - 1997",img:"https://images.unsplash.com/photo-1455390582262-044cdead277a?w=800",tags:["شاعر ليبيا"],life:"وُلد في درنة. من أبرز شعراء ليبيا الحديثة، كتب في الوطن والحب والغربة.",style:"شعره رومانسي وطني، لغته جميلة.",poems:[["درنة","درنة .. يا مدينة الحب والجمال"],["الغربة","غريب أنا .. في غربتي .. أحن إلى الوطن"]],quote:"الوطن هو الحب"},
+{name:"محمد الفيتوري",country:"السودان",flag:"🇸🇩",years:"1936 - 2015",img:"https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=800",tags:["شاعر أفريقيا"],life:"وُلد في الجنينة بالسودان لأب ليبي. من أهم شعراء أفريقيا، كتب عن أفريقيا والحرية.",style:"شعره يجمع بين الأفريقية والعربية، ثوري وإنساني.",poems:[["أغاني أفريقيا","أفريقيا .. يا قارة الحب والشمس"]],quote:"أفريقيا .. يا أمي"}
+];
+function render(list){const g=document.getElementById('grid');g.innerHTML='';list.forEach(p=>{g.innerHTML+=`<div class="card" onclick="openPoet('${p.name}')"><img src="${p.img}"><div class="card-body"><div style="font-size:20px">${p.flag}</div><h3>${p.name}</h3><p>${p.country} | ${p.years}</p><span>اضغط لتعرف كل شيء عنه ➜</span></div></div>`;});}
+function doFilter(){const q=document.getElementById('search').value;const c=document.getElementById('country').value;render(poets.filter(p=>p.name.includes(q)&&(!c||p.country==c)));}
+function openPoet(name){const p=poets.find(x=>x.name==name);document.getElementById('mImg').src=p.img;document.getElementById('mName').innerText=p.flag+' '+p.name+' - '+p.country+' | '+p.years;document.getElementById('mTags').innerHTML=p.tags.map(t=>`<span class="tag">${t}</span>`).join('');document.getElementById('mLife').innerText=p.life;document.getElementById('mStyle').innerText=p.style;document.getElementById('mPoems').innerHTML=p.poems.map(x=>`<div class="poem"><b>${x[0]}</b><br>${x[1]}</div>`).join('');document.getElementById('mQuote').innerText=p.quote;document.getElementById('modal').style.display='block';}
+function closeModal(){document.getElementById('modal').style.display='none';}
+document.getElementById('modal').onclick=(e)=>{if(e.target.id=='modal')closeModal();}
+render(poets);
+</script>
+</body>
+</html>
 
-const poets = [
-
-{
-name:"أحمد شوقي",
-years:"1868 – 1932",
-title:"أمير الشعراء",
-birth:"وُلد أحمد شوقي في القاهرة بمصر سنة 1868م، ونشأ في بيئة ثقافية متنوعة.",
-life:"نشأ في مصر وظهرت موهبته الشعرية مبكراً. سافر إلى فرنسا للدراسة، وتأثر بالثقافة الأوروبية مع تمسكه بالتراث العربي. نُفي إلى إسبانيا خلال فترة الاحتلال البريطاني، ثم عاد إلى مصر.",
-education:"درس في المدارس المصرية، ثم التحق بمدرسة الحقوق، وأُرسل إلى فرنسا لاستكمال دراسته.",
-style:"تميز شعره بقوة اللغة وجمال التصوير والموسيقى الشعرية، وج
